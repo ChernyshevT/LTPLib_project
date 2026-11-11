@@ -8,6 +8,7 @@ r"""
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{gensymb}
+\usepackage{xcolor}
 %\usepackage{chemformula}
 \usepackage[separate-uncertainty=true]{siunitx}
 	\DeclareSIUnit \gauss{G}
