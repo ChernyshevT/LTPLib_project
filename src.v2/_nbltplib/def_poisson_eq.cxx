@@ -75,64 +75,29 @@ void def_poisson_eq (py::module_ &m) {
 	});
 }
 
-poisson_eq_cfg :: poisson_eq_cfg \
-(umap_a _umap, step_a _step, py::kwargs kwargs) {
-	
-	nd = (u32)_umap.ndim();
-	if (py::len(_step) != nd) {
-		_raise("umap.ndim != len(step)");
-	}
-	shape.resize(nd);
-	dstep.resize(nd+1);
-	
-	for (u32 i{0}; i < nd; ++i) {
-		shape[i] = (u32)_umap.shape(i);
-		dstep[i] = py::cast<f32>(_step[i]);
-		if (not (dstep[i] > 0.0f)) {
-			_raise("invalid {:c}-step: {}", 'x'+i, dstep[i]);
-		}
-	}
-	
-	dstep[nd] = NAN;
-	tptag     = DTYPE_T::D_F32;
-	
-	for (auto [key, arg]: kwargs) switch (_hash(key)) {
-		default:
-			_raise("invalid kwarg: \"{}\"", py::str(key));
-		case "radius"_hash:
-			dstep[nd] = py::cast<f32>(arg);
-			if (not (dstep[nd] >= 0.0f)) {
-				_raise("invalid radius: {}", dstep[nd]);
-			}
-			continue;
-		case "dtype"_hash:switch (_hash(arg)) {
-			default:
-				_raise("invalid dtype: \"{}\"", py::str(arg));
-			case "f32"_hash:
-			case "F32"_hash:
-				tptag = DTYPE_T::D_F32;
-				continue;
-			case "f64"_hash:
-			case "F64"_hash:
-				tptag = DTYPE_T::D_F64;
-				continue;
-		}
-	}
-	
-	
-	
-	
-}
-
 poisson_eq_holder ::  poisson_eq_holder \
 (umap_a _umap, step_a _step, py::kwargs kwargs) {
 	
 	cfg = std::make_unique<poisson_eq_cfg>(_umap, _step, kwargs);
-	
+
+	/* link vtable with backend */
+	ctor       = lib::load_func<poisson_eq_ctor_t>("poisson_eq_ctor");
+	dtor       = lib::load_func<poisson_eq_dtor_t>("poisson_eq_dtor");
+
 	logger::info("create poisson_eq at {:p}", (void*)this);
+	check_errc(ctor(this, poisson_eq_req {
+		.shape_req = req_t(cfg->shape.data(), cfg->nd),
+		.dstep_req = req_t(cfg->dstep.data(), cfg->nd+1),
+		.umap_req  = req_t(cfg->umap.data(), cfg->esize),
+		.cmap_req  = req_t(nullptr, cfg->esize * cfg->fsize),
+		.vmap_req  = req_t(nullptr, cfg->esize * cfg->fsize),
+	}));
 }
 
 
 poisson_eq_holder :: ~poisson_eq_holder (void) noexcept {
+	if (dtor) {
+		dtor(this);
+	}
 	logger::info("delete poisson_eq at {:p}", (void*)this);
 }

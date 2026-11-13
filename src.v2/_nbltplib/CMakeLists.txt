@@ -41,6 +41,7 @@ nanobind_add_module(
 	vcache_cfg.cxx
 	def_vcache.cxx
 	
+	poisson_eq_cfg.cxx
 	def_poisson_eq.cxx
 )
 
@@ -72,4 +73,3 @@ target_compile_options(_nbltplib PRIVATE
 	$<$<C_COMPILER_ID:Clang>:-Wall -Wpedantic -Werror -O3>
 	$<$<C_COMPILER_ID:MSVC>:/Wall /WX /O2>
 )
-

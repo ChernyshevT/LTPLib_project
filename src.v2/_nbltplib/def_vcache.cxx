@@ -7,9 +7,9 @@ vcache_holder ::  vcache_holder \
 	cfg = std::make_unique<vcache_cfg>(_grid, _dtype, _vsize, _guard);
 	
 	/* link vtable with backend */
-	ctor       = lib::load_func<vcache_ctor_t>("vcache_ctor");
-	dtor       = lib::load_func<vcache_dtor_t>("vcache_dtor");
-	remap_fn   = lib::load_func<remap_fn_t>(std::format("remap{}{}_fn", cfg->nd, cfg->tpkey));
+	ctor     = lib::load_func<vcache_ctor_t>("vcache_ctor");
+	dtor     = lib::load_func<vcache_dtor_t>("vcache_dtor");
+	remap_fn = lib::load_func<remap_fn_t>(std::format("remap{}{}_fn", cfg->nd, cfg->tpkey));
 
 	u64 element_size{0};
 	switch (cfg->tptag) {
@@ -37,43 +37,18 @@ vcache_holder ::  vcache_holder \
 		.vshift_req = req_t(cfg->vshift.data(), cfg->vshift.size()),
 		.data_req  = req_t(nullptr, element_size * vdata_size),
 		.buff_req  = req_t(nullptr, element_size * vbuff_size),
-		.vsize      = cfg->vsize,
-		.guard      = cfg->guard,
+		.vsize     = cfg->vsize,
+		.guard     = cfg->guard,
 	}));
 	
 	/* link with buffer */
-	switch (cfg->tptag) {
-		case DTYPE_T::D_U16:
-			buffer = py::ndarray<py::numpy> (this->vdata[1]
-				, /* ndim */    cfg->nd + 1             
-				, /* shape */   cfg->shape.data()   
-				, /* owner */   {} 
-				, /* strides */ nullptr             
-				, /* dtype */   cfg->dtype
-			);
-			break;
-		
-		case DTYPE_T::D_F32:
-			buffer = py::ndarray<py::numpy> (this->vdata[1]
-				, /* ndim */    cfg->nd + 1             
-				, /* shape */   cfg->shape.data()   
-				, /* owner */   {}
-				, /* strides */ nullptr             
-				, /* dtype */   cfg->dtype
-			);
-			break;
-			
-		case DTYPE_T::D_F64:
-			buffer = py::ndarray<py::numpy> (this->vdata[1]
-				, /* ndim */    cfg->nd + 1             
-				, /* shape */   cfg->shape.data()   
-				, /* owner */   {}
-				, /* strides */ nullptr             
-				, /* dtype */   cfg->dtype
-			);
-			break;
-	}
-	
+	buffer = py::ndarray<py::numpy> (this->vdata[1]
+		, /* ndim */    cfg->nd + 1             
+		, /* shape */   cfg->shape.data()   
+		, /* owner */   {} 
+		, /* strides */ nullptr             
+		, /* dtype */   cfg->dtype
+	);
 };
 
 /******************************************************************************/

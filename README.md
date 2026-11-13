@@ -438,10 +438,6 @@ it will define periodic boundary condition along this axis.
 > the number of units along the axis should be even
 > (otherwise, a race condition will occur).
 
-> [!NOTE]
-> The current version of **\_ltplib** doesn't support this solver
-> for cylindrical geometry. This functionality will be added later.
-
 > [!TIP]
 > Not every configuration corresponds to a valid problem.
 > I.e., the system with pure periodic or pure open boundaries

@@ -11,11 +11,11 @@ typedef enum {
 
 /* untyped holder */
 typedef struct {
-	u32  *shape;
-	void *dstep;
+	u32  *shape[2];
+	f32  *dstep[2];
 	u8   *umap[2];
-	void *vdata[2];
-	void *cdata[2];
+	void *cmap[2];
+	void *vmap[2];
 } poisson_eq_h;
 
 /* ctor request */
@@ -23,8 +23,8 @@ typedef struct {
 	req_t shape_req;
 	req_t dstep_req;
 	req_t umap_req;
-	req_t vdata_req;
-	req_t cdata_req;
+	req_t cmap_req;
+	req_t vmap_req;
 } poisson_eq_req;
 
 using poisson_eq_ctor_t = u32(poisson_eq_h *eqp, poisson_eq_req req);

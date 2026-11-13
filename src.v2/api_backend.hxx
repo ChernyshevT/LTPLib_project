@@ -39,12 +39,12 @@ struct req_t {
 	template<typename tp>
 	inline
 	req_t (tp* _src, u64 _size) {
-		src  = _src;
+		src  = (void*)_src;
 		size = _size*sizeof(tp);
 	}
 	
 	inline
-	req_t (void* _src, size_t _size) {
+	req_t (void* _src, u64 _size) {
 		src  = _src;
 		size = _size;
 	}

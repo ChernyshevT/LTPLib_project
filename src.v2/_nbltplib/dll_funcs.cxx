@@ -28,7 +28,7 @@ namespace lib {
 	std::string  name;
 }
 
-void lib::load_lib (const std::string& _name) {
+void lib::load_lib (const std::string& _name) try {
 	if (lib::handle != nullptr  && _name.size() != 0) {
 		_raise<std::runtime_error>("backend \"{}\" is already in use!", lib::name);
 	}
@@ -54,6 +54,9 @@ void lib::load_lib (const std::string& _name) {
 	logger::info("using \"_{}\" backend: {}, {}, build: {}"
 	, lib::name, descr, api_v, build
 	);
+} catch (const std::exception& e) {
+	//lib::close_lib();
+	throw e;
 }
 
 void lib::close_lib (void) noexcept {

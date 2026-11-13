@@ -32,6 +32,7 @@ add_library(_nbdefault SHARED
 	grid_fns.cxx
 	pstore_fns.cxx
 	vcache_fns.cxx
+	poisson_eq_fns.cxx
 	
 	#run_ppush.cxx
 	#run_ppost.cxx

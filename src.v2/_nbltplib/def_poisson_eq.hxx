@@ -15,6 +15,8 @@ struct poisson_eq_cfg {
 	std::vector<u32> shape;
 	std::vector<f32> dstep;
 	std::vector<u8>  umap;
+	u64              fsize;
+	u64              esize;
 
 	poisson_eq_cfg (umap_a, step_a, py::kwargs);
 
