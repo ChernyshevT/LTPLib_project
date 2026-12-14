@@ -25,7 +25,7 @@ def inject_parts (pstore, npp_in, x0, x1, vt):
 	distro[:, 2] = np.random.normal(size=npp_in, scale=vt)
 	distro[:, 3] = np.random.normal(size=npp_in, scale=vt)
 	# inject
-	pstore.inject({"e":distro})
+	pstore.inject("e", distro)
 	# print(pstore.index)
 
 ################################################################################
@@ -102,7 +102,7 @@ def main(args):
 	#######################
 	# init particle storage
 	pstore = ltp.pstore(grid
-	, cfg = [
+	, ptinfo = [
 	 {"KEY":"e", "CHARGE/MASS": -5.272810e+17}, #CGS
 	]
 	, capacity = int(args.npp*(1.0 + args.extra)/args.nodes)
@@ -114,27 +114,19 @@ def main(args):
 	bgrnd   = ltp.vcache(grid, "f32", vsize=len(cset.bglist), order=0)
 	cfreq   = ltp.vcache(grid, "u32", vsize=len(cset), order=0)
 
-	g_emfield = np.zeros(**emfield.cfg)
-	g_cfreq   = np.zeros(**cfreq.cfg)
-	m_cfreq   = np.zeros(**{**cfreq.cfg, **{"dtype":np.float32}})
-	
-	# set em-field
-	g_emfield[..., 0] = -E0/2.99792458e2  # (V/cm -> statV/cm) #CGS
-	g_emfield[..., 1] = +B0/2.99792458e10 # (G -> G*s/cm)      #CGS
-	ltp.bind_remap_fn(emfield, "<", g_emfield)()
+	emfield[...,0] = -E0/2.99792458e2  # (V/cm -> statV/cm) #CGS
+	emfield[...,1] = +B0/2.99792458e10 # (G -> G*s/cm)      #CGS
+	emfield.remap("in")
 	
 	# set background
-	g_bgrnd   = np.ones (**bgrnd.cfg)
 	for j, frac in enumerate(fracs):
-		g_bgrnd[..., j] = args.nbg*frac
-	ltp.bind_remap_fn(bgrnd, "<", g_bgrnd)()
+		bgrnd[..., j] = args.nbg*frac
+	bgrnd.remap("in")
 	
 	##############################################################################
 	ppush_fn = ltp.bind_ppush_fn (pstore, "ExBz:LEAPF", emfield)
 	mcsim_fn = ltp.bind_mcsim_fn (pstore, cfreq, cset, bgrnd)
-	remap_cfreq_out = ltp.bind_remap_fn (cfreq, ">", g_cfreq)
-	remap_cfreq_in  = ltp.bind_remap_fn (cfreq, "<", g_cfreq)
-
+	
 	##############################################################################
 	if args.run == False or not (args.run or input(f"run? [y|yes] or.. ") in ["y", "yes"]):
 		exit(0)
@@ -155,7 +147,7 @@ def main(args):
 		
 		tclc = time()
 		# start frame [t --> t + dt*args.nsub], clear data
-		g_cfreq[...] = 0; remap_cfreq_in() # set zero to cfreq cache
+		cfreq.reset();
 		
 		ts[:] = 0.0; j1 = 0
 		for isub in range (1, args.nsub+1):
@@ -181,15 +173,15 @@ def main(args):
 		if args.resample and args.npp != npp:
 			pstore.reset()
 			np.random.shuffle(pts)
-			pstore.inject({"e": pts[:min(args.npp, npp)]})
+			pstore.inject("e", pts[:min(args.npp, npp)])
 			if args.npp > npp:
-				pstore.inject({"e": pts[:args.npp-npp]})
+				pstore.inject("e", pts[:args.npp-npp])
 			logger.info(f"resample {npp} -> {args.npp}")
 		
-		remap_cfreq_out();
+		cfreq.remap("out")
 		outv = {
 			"pdata": pts[:, 1:],
-			"cfreq": np.sum(g_cfreq, axis=0, dtype=np.float32)/j1/args.dt,
+			"cfreq": np.sum(cfreq[...], axis=0, dtype=np.float32)/j1/args.dt,
 			"fluid": {
 				# cm/s
 				"u0": np.sqrt(np.mean(np.sum(pts[:, 1:]**2, axis=1))),
@@ -347,3 +339,5 @@ if __name__ == '__main__':
 		logger.exception(msg)
 		sys.exit(1)
 
+
+#./run_localsim.py --bginfo Ar-alt:1 --EN=2500 --max_energy=5e4 --nsub=100 --resample --extra=100 --nrun 10
