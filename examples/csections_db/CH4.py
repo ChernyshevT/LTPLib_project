@@ -2,7 +2,7 @@
 # database for e+CH4 interactions
 [
  {"TYPE":"BACKGROUND", "KEY":"CH4",
-  "MASSRATE":3.420074282530393e-05},
+  "MASSRATE": 3.420074282530393e-05},
  
  ###############################################################################
  # A critical evaluation of low-energy electron impact cross sections for plasma

@@ -1,0 +1,308 @@
+LXCat, www.lxcat.net
+Generated on 02 May 2025. All rights reserved.
+
+RECOMMENDED REFERENCE FORMAT
+- IAA database, www.lxcat.net, retrieved on May 2, 2025.
+Be aware that some databases and solvers can additionally have instructions how to reference corresponding data.
+Please check below in the headers of databases.
+
+CROSS SECTION DATA FORMAT
+In downloaded files, each collision process is defined by a block consisting of
+1st line
+Keyword in capitals indicating the type of the collision. Possible collision types are elastic, effective, excitation,
+ionization, or attachment (capital letters required, key words are case sensitive), where "elastic" is used to denote
+the elastic momentum transfer cross section and where "effective" denotes the total momentum transfer cross section (sum
+of elastic momentum transfer and total inelastic cross sections).  The latter is useful for solving the Boltzmann
+equation in the 2-term approximation.
+2nd line
+Name of the target particle species. This name is a character string, freely chosen by the user, e.g. "Ar". Optionally
+for excitation processes, the name of the corresponding excited state can be specified on the same line, separated from
+the first name either by arrow "->" (dash + greater than) or by double-head arrow "<->" (less than + dash +
+greater than), e.g. "Ar -> Ar*" and "Ar <-> Ar*", respectively. In the later case BOLSIG+ will automatically
+define the inverse superelastic process, constructing the superelastic cross-section by detailed balancing, and
+considering the indicated excited state as the target. In this case, the ratio of statistical weights must be input in
+the 3rd line (see below).
+3rd line
+For elastic and effective collisions, the ratio of the electron mass to the target particle mass. For excitation or
+ionization collisions, the electron energy loss (nominally the threshold energy) in eV. For attachment, the 3rd line is
+missing. In case of an excitation process where an excited state has been indicated on the 2nd line using double-head
+arrow "<->", the 3rd line must specify also ratio of the statistical weights of the final state to the initial state
+as the second parameter in 3rd line this is needed by BOLSIG+ to calculate the de-excitation cross-section. The
+statistical weight ratio, if given, will also be used by the automatic superelastics option in BOLSIG+. If this ratio is
+not provided then BOLSIG+ will assume it unity.
+from 4th line (optionally)
+User comments and reference information, maximum 100 lines. The only constraint on format is that these comment lines
+must not start with a number.
+Finally
+Table of the cross section as a function of energy. The table starts and ends by a line of dashes "------" (at least 5),
+and has otherwise two numbers per line: the energy in eV and the cross section in m2.
+
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+DATABASE:         IAA (IAA)
+PERMLINK:         www.lxcat.net/IAA
+DESCRIPTION:      Combination up to 2022 of experimental, theoretical and own calculations of electron
+                  integral/differential cross sections with atmospheric species.
+                  
+                  The work was realised by Anthony Schmalzried during his PhD thesis at the Instituto de Astrofísica de
+                  Andalucía in Granada, Spain under the supervision of Dr. Alejandro Luque and Dr. Nikolai Lehtinen
+                  from the University of Bergen, Norway.
+                  
+                  Compiled data was only extracted from published results but not from other databases on lxcat.
+                  
+                  Highlights: 
+                  * Use of analytical formulae for electronic exc. and ionisation.
+                  * Use of Born-Bethe extrapolation for total scattering cross section 
+                  * Use of the scattering length for the CS at zero energies
+                  * Complete set of electronic inelastic processes in the mathematical sense of the dipole oscillator
+                  strength (it satisfies the Bethe sum rule)
+                  * The DCS is coherent with the elastic integral and momentum-transfer cross sections. 
+                  
+                  Vulnerability:
+                  All momentum-transfer CS labelled in the datagroup MOMENTUM have been converted from the RESIDUAL
+                  elastic cross section through the multiplication by 1- (average deviation cosine). These may not be
+                  necessarily accurate, especially in regions where the DCS is sparse. 
+                  Transport parameters at low energies with this MTCS will be less accurate than in other databases
+                  because our MTCS are derived from the residual elastic cross section after subtracting all inelastic
+                  (except rotational exc.) from the total scattering cross section (which is usually known with great
+                  accuracy).
+                  
+                  You may wish to take momentum-transfer cross sections from another database, but beware that even if
+                  more accurate results are obtained, the database will lose its coherence!
+                  
+                  List of abbreviations used in comments:
+                  a0 : Bohr radius (~5.29177e-11 m)
+                  DCS : differential cross section
+                  ICS : integral (elastic) cross section
+                  MTCS : momentum-transfer (elastic) cross section
+                  OOS : optical oscillator strength
+                  A : scattering length 
+                  MERT: modified effective range theory
+                  RBEQ* : relativistic binary encounter Bethe "Q" model from [Kim et al, Phys. Rev. A 62, 052710 (2000)]
+                  (* = revised in the thesis)
+CONTACT:          Anthony Schmalzried  
+                  email: anthony.schmalzried@@mailfence.com 
+                  Alejandro Luque, Senior Researcher at the Instituto de Astrofísica de Andalucía, Granada 
+                  email: aluque@iaa.es
+HOW TO REFERENCE: A. Schmalzried, A. Luque and N. Lehtinen,  IAA Database on lxcat, www.lxcat.net/IAA, August 2023,
+                  Instituto de Astrofísica de Andalucía.
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+************************************************************************************************************************
+
+
+********************************************************** Ar **********************************************************
+
+IONIZATION
+Ar -> Ar+
+ 1.576000e+1
+SPECIES: e / Ar
+PROCESS: E + Ar -> E + E + Ar+, Ionization
+PARAM.:  E = 15.76 eV, complete set
+COMMENT: Total ionisation CS based on the RBEQ* model: Ar((3p6)1S0) -> Ar+ | Source: RBEQ Fit to
+COMMENT: [Rapp and P. Englander‐Golden, J. Chem. Phys. 43, 1464 (1965) Schram et al, Physica 31,
+COMMENT: 94 (1965)].
+UPDATED: 2023-12-23 14:19:17
+COLUMNS: Energy (eV) | Cross section (m2)
+-----------------------------
+ 1.576000e+1	0.000000e+0
+ 1.609214e+1	6.039710e-22
+ 1.643127e+1	1.215248e-21
+ 1.677756e+1	1.832351e-21
+ 1.713114e+1	2.453896e-21
+ 1.749217e+1	3.078592e-21
+ 1.786081e+1	3.705229e-21
+ 1.823722e+1	4.332682e-21
+ 1.862157e+1	4.959897e-21
+ 1.901401e+1	5.585895e-21
+ 1.941473e+1	6.209760e-21
+ 1.982389e+1	6.830642e-21
+ 2.024167e+1	7.447748e-21
+ 2.066825e+1	8.060341e-21
+ 2.110383e+1	8.667737e-21
+ 2.154859e+1	9.269299e-21
+ 2.200272e+1	9.864440e-21
+ 2.246642e+1	1.045261e-20
+ 2.293989e+1	1.103331e-20
+ 2.342334e+1	1.160607e-20
+ 2.391698e+1	1.217045e-20
+ 2.442102e+1	1.272607e-20
+ 2.493569e+1	1.327255e-20
+ 2.546120e+1	1.380956e-20
+ 2.599779e+1	1.433680e-20
+ 2.654568e+1	1.485398e-20
+ 2.710512e+1	1.536086e-20
+ 2.767636e+1	1.585719e-20
+ 2.825962e+1	1.634276e-20
+ 2.885519e+1	1.681740e-20
+ 2.946330e+1	1.728568e-20
+ 3.008423e+1	1.775820e-20
+ 3.071825e+1	1.822291e-20
+ 3.136562e+1	1.867939e-20
+ 3.202664e+1	1.912725e-20
+ 3.270159e+1	1.956614e-20
+ 3.339077e+1	1.999572e-20
+ 3.409447e+1	2.041570e-20
+ 3.481300e+1	2.082580e-20
+ 3.554667e+1	2.122579e-20
+ 3.629581e+1	2.161543e-20
+ 3.706073e+1	2.199453e-20
+ 3.784177e+1	2.236292e-20
+ 3.863928e+1	2.272043e-20
+ 3.945359e+1	2.306693e-20
+ 4.028506e+1	2.340231e-20
+ 4.113405e+1	2.372646e-20
+ 4.200094e+1	2.403931e-20
+ 4.288610e+1	2.434079e-20
+ 4.378991e+1	2.463084e-20
+ 4.471277e+1	2.490944e-20
+ 4.565507e+1	2.517655e-20
+ 4.661724e+1	2.543218e-20
+ 4.759968e+1	2.567633e-20
+ 4.860283e+1	2.590900e-20
+ 4.962712e+1	2.613024e-20
+ 5.067300e+1	2.634008e-20
+ 5.174091e+1	2.653857e-20
+ 5.283134e+1	2.672577e-20
+ 5.394474e+1	2.690175e-20
+ 5.508161e+1	2.706658e-20
+ 5.624243e+1	2.722036e-20
+ 5.742773e+1	2.736318e-20
+ 5.863800e+1	2.749513e-20
+ 5.987377e+1	2.761633e-20
+ 6.113559e+1	2.772690e-20
+ 6.242401e+1	2.782695e-20
+ 6.373957e+1	2.791663e-20
+ 6.508286e+1	2.799605e-20
+ 6.645446e+1	2.806537e-20
+ 6.785497e+1	2.812473e-20
+ 6.928499e+1	2.817427e-20
+ 7.074515e+1	2.821416e-20
+ 7.223608e+1	2.824455e-20
+ 7.375844e+1	2.826561e-20
+ 7.531287e+1	2.827750e-20
+ 7.690006e+1	2.828039e-20
+ 7.852071e+1	2.827446e-20
+ 8.017551e+1	2.825988e-20
+ 8.186518e+1	2.823683e-20
+ 8.359046e+1	2.820549e-20
+ 8.535210e+1	2.816604e-20
+ 8.715087e+1	2.811867e-20
+ 8.898755e+1	2.806357e-20
+ 9.086293e+1	2.800091e-20
+ 9.277784e+1	2.793090e-20
+ 9.473310e+1	2.785371e-20
+ 9.672957e+1	2.776955e-20
+ 9.876812e+1	2.767859e-20
+ 1.008496e+2	2.758103e-20
+ 1.029750e+2	2.747707e-20
+ 1.051452e+2	2.736688e-20
+ 1.073611e+2	2.725067e-20
+ 1.096237e+2	2.712862e-20
+ 1.119339e+2	2.700092e-20
+ 1.142929e+2	2.686776e-20
+ 1.167016e+2	2.672932e-20
+ 1.191611e+2	2.658580e-20
+ 1.216723e+2	2.643737e-20
+ 1.242365e+2	2.628423e-20
+ 1.268548e+2	2.612655e-20
+ 1.295282e+2	2.596452e-20
+ 1.322580e+2	2.579830e-20
+ 1.350453e+2	2.562809e-20
+ 1.378913e+2	2.545405e-20
+ 1.407973e+2	2.527636e-20
+ 1.437646e+2	2.509518e-20
+ 1.467944e+2	2.491069e-20
+ 1.498880e+2	2.472305e-20
+ 1.530469e+2	2.453243e-20
+ 1.562723e+2	2.433898e-20
+ 1.595657e+2	2.414286e-20
+ 1.629285e+2	2.394423e-20
+ 1.663621e+2	2.374324e-20
+ 1.698681e+2	2.354005e-20
+ 1.734481e+2	2.333479e-20
+ 1.771034e+2	2.312761e-20
+ 1.808358e+2	2.291866e-20
+ 1.846469e+2	2.270807e-20
+ 1.885383e+2	2.249598e-20
+ 1.925116e+2	2.228251e-20
+ 1.965688e+2	2.206781e-20
+ 2.007114e+2	2.185199e-20
+ 2.049413e+2	2.163518e-20
+ 2.092604e+2	2.141750e-20
+ 2.136705e+2	2.119906e-20
+ 2.181735e+2	2.097999e-20
+ 2.227715e+2	2.076039e-20
+ 2.274663e+2	2.054036e-20
+ 2.322601e+2	2.032002e-20
+ 2.371549e+2	2.009947e-20
+ 2.421528e+2	1.987881e-20
+ 2.472561e+2	1.965812e-20
+ 2.524670e+2	1.943735e-20
+ 2.577876e+2	1.921678e-20
+ 2.632204e+2	1.899661e-20
+ 2.687677e+2	1.877691e-20
+ 2.744319e+2	1.855776e-20
+ 2.802155e+2	1.833922e-20
+ 2.861209e+2	1.812136e-20
+ 2.921508e+2	1.790425e-20
+ 2.983078e+2	1.768795e-20
+ 3.045946e+2	1.747252e-20
+ 3.110138e+2	1.725802e-20
+ 3.175683e+2	1.704451e-20
+ 3.242609e+2	1.683203e-20
+ 3.310946e+2	1.662060e-20
+ 3.380724e+2	1.641033e-20
+ 3.451971e+2	1.620127e-20
+ 3.524720e+2	1.599348e-20
+ 3.599003e+2	1.578699e-20
+ 3.674851e+2	1.558184e-20
+ 3.752297e+2	1.537807e-20
+ 3.831375e+2	1.517572e-20
+ 3.912120e+2	1.497482e-20
+ 3.994567e+2	1.477539e-20
+ 4.078751e+2	1.457748e-20
+ 4.164710e+2	1.438110e-20
+ 4.252480e+2	1.418629e-20
+ 4.342099e+2	1.399308e-20
+ 4.433608e+2	1.380147e-20
+ 4.527044e+2	1.361151e-20
+ 4.622450e+2	1.342320e-20
+ 4.719867e+2	1.323656e-20
+ 4.819337e+2	1.305162e-20
+ 4.920903e+2	1.286839e-20
+ 5.024609e+2	1.268688e-20
+ 5.130501e+2	1.250711e-20
+ 5.238625e+2	1.232909e-20
+ 5.349027e+2	1.215283e-20
+ 5.461756e+2	1.197834e-20
+ 5.576861e+2	1.180563e-20
+ 5.694392e+2	1.163470e-20
+ 5.814399e+2	1.146556e-20
+ 5.936936e+2	1.129822e-20
+ 6.062055e+2	1.113268e-20
+ 6.189810e+2	1.096895e-20
+ 6.320259e+2	1.080702e-20
+ 6.453456e+2	1.064689e-20
+ 6.589461e+2	1.048857e-20
+ 6.728331e+2	1.033206e-20
+ 6.870129e+2	1.017735e-20
+ 7.014915e+2	1.002444e-20
+ 7.162752e+2	9.873331e-21
+ 7.313704e+2	9.724015e-21
+ 7.467838e+2	9.576490e-21
+ 7.625221e+2	9.430749e-21
+ 7.785920e+2	9.286787e-21
+ 7.950005e+2	9.144597e-21
+ 8.117549e+2	9.004171e-21
+ 8.288624e+2	8.865503e-21
+ 8.463304e+2	8.728584e-21
+ 8.641666e+2	8.593405e-21
+ 8.823786e+2	8.459956e-21
+ 9.009744e+2	8.328229e-21
+ 9.199622e+2	8.198212e-21
+ 9.393501e+2	8.069896e-21
+ 9.591466e+2	7.943269e-21
+ 9.793603e+2	7.818319e-21
+ 1.000000e+3	7.695036e-21
+-----------------------------
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

@@ -99,7 +99,7 @@ grid = ltp.grid(nd = 2 # Two-dimensional problem
   (0, 2),
   ...
  ],
- # Or can be skipped (nodes will be generated automatically).
+ # Or can be skipped (nodes will be generated automatically, recommended).
  
  # It is possible to mark some points as particle absorbers
  # using the optional "mask" parameter:
@@ -153,8 +153,8 @@ Method accepts no arguments and returns the pair:
 To **reset** (clean-up) the storage, `pstore.reset()` should be used.
 Also, calling `len(pstore)` will return the total number of samples.
 
-If number of samples is differs between the nodes, i.e computational load is not balanced,
-calling `pstore.update_queue(True)` will push heavy-loaded nodes in the beginning of the queue.
+If the number of samples differs between the nodes, i.e computational load is not balanced,
+calling `pstore.update_queue(True)` will push heavy-loaded nodes in the beginning of the queue. Althrough, it is not necessary as OpenMP scheduler works pretty well.
 
 ### [`_ltplib.vcache`](./src/_ltplib/def_vcache.cxx) (value cache) <a name="vcache"></a>
 This class is used as a universal node-local cache for grid-based values. For example, it can be used to store electromagnetic fields, pVDF moments, background densities, and collision frequencies.
