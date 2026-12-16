@@ -340,4 +340,4 @@ if __name__ == '__main__':
 		sys.exit(1)
 
 
-#./run_localsim.py --bginfo Ar-alt:1 --EN=2500 --max_energy=5e4 --nsub=100 --resample --extra=100 --nrun 10
+#./run_localsim.py --bginfo Ar-alt:1 --EN=2500 --max_energy=5e4 --nsub=100 --resample  --nrun 40 --extra=10 --npp 1000000 --save
